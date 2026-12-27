@@ -4,5 +4,6 @@
 <body><div><h1>The Sparkling Jewel</h1><p id="m">Opening the app...</p><button id="b" hidden>Try again</button></div>
 <script>(function(){
 var api='https://script.google.com/macros/s/AKfycbyLQAmrF46hb_hoOnmAt2g3JiRHHfSPtNyPhIC3x2DUvAIsyRzRQNiIC7PlqMl2Dv92dg/exec',m=document.getElementById('m'),b=document.getElementById('b');
-function go(n){b.hidden=true;m.textContent='Opening the app...';fetch(api,{method:'POST',body:JSON.stringify({f:'getPage',a:[]})}).then(function(r){return r.json()}).then(function(r){if(!r.v)throw 0;document.open();document.write(r.v);document.close()}).catch(function(){if(n)return setTimeout(go,1000,n-1);m.textContent='It did not open. Check the internet and try again.';b.hidden=false})}
-b.onclick=function(){go(1)};go(2)})()</script></body></html>
+function put(p){document.open();document.write(p);document.close()}
+function go(n){b.hidden=true;m.textContent='Opening the app...';fetch(api,{method:'POST',body:JSON.stringify({f:'getPage',a:[]})}).then(function(r){return r.json()}).then(function(r){if(!r.v)throw 0;try{localStorage.setItem('jewel-page',r.v)}catch(e){}put(r.v)}).catch(function(){if(n)return setTimeout(go,1000,n-1);m.textContent='It did not open. Check the internet and try again.';b.hidden=false})}
+b.onclick=function(){go(1)};var p=null;try{p=localStorage.getItem('jewel-page')}catch(e){}if(p&&p.length>9999)put(p);else go(2)})()</script></body></html>
